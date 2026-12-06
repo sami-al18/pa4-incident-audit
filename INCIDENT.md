@@ -15,3 +15,9 @@ Symptom: The Docker image seed label did not contain the expected seed value.
 Cause: The Dockerfile referenced `$SEED` in a LABEL instruction before declaring the SEED build argument.
 Fix: Moved `ARG SEED=26` above the LABEL instruction in Dockerfile.
 Prevent: Declare build arguments before using them in Dockerfile instructions.
+
+## Fault 4: Incorrect Docker Compose image tag
+Symptom: The Compose service referenced an image tagged with seed-33 instead of the assigned seed-26.
+Cause: The image name contained an incorrect seed number, making it inconsistent with the build argument and the project's CI/CD image naming convention.
+Fix: Changed the image tag in compose.yaml from bytown-linkwatch:seed-33 to bytown-linkwatch:seed-26.
+Prevent: Use a shared seed variable for image tags across Docker Compose and CI/CD configurations.
