@@ -27,3 +27,10 @@ Symptom: The Jenkins pipeline builds the Docker image before executing the test 
 Cause: The Build image stage was placed before the Test stage, allowing an image to be built even when the application tests would fail.
 Fix: Reordered the Jenkins stages so that testing completes before the Docker image is built.
 Prevent: Make packaging stages depend on successful test execution.
+
+## Fault 6: Incorrect Ansible inventory group
+Symptom: The Ansible playbook targets a group named webservers, but the inventory defines the managed hosts under the web group.
+Cause: The hosts value in site.yml does not match the group name in inventory.ini, so Ansible cannot target the intended hosts.
+Fix: Changed hosts from 'webservers' to 'web' in ansible/site.yml.
+Prevent: Validate playbook host patterns against the inventory before deployment using ansible-inventory and ansible-playbook syntax checks.
+
