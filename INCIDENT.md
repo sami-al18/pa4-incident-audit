@@ -3,3 +3,9 @@ Symptom: The test `test_uptime_no_devices` failed with a ZeroDivisionError when 
 Cause: The function checked whether total was negative but did not handle zero. This allowed the calculation to divide by zero.
 Fix: Changed the condition from `total < 0` to `total <= 0` in `linkwatch.py`, returning 0.0 when total is zero or negative.
 Prevent: Add automated boundary-value tests for zero, negative, and positive device counts.
+
+## Fault 2: Incorrect HTTP status code for devices down
+Symptom: The test `test_status_code` expected HTTP 503 when devices were down, but the function returned HTTP 500.
+Cause: The `status_code()` function in `linkwatch.py` returned 500 when the summary contained down devices, contrary to its documented behavior.
+Fix: Changed the return value from 500 to 503 in `linkwatch.py`.
+Prevent: Add automated tests that verify the expected HTTP status codes for healthy and unhealthy device summaries.
