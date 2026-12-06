@@ -9,3 +9,9 @@ Symptom: The test `test_status_code` expected HTTP 503 when devices were down, b
 Cause: The `status_code()` function in `linkwatch.py` returned 500 when the summary contained down devices, contrary to its documented behavior.
 Fix: Changed the return value from 500 to 503 in `linkwatch.py`.
 Prevent: Add automated tests that verify the expected HTTP status codes for healthy and unhealthy device summaries.
+
+## Fault 3: Docker seed label declared before build argument
+Symptom: The Docker image seed label did not contain the expected seed value.
+Cause: The Dockerfile referenced `$SEED` in a LABEL instruction before declaring the SEED build argument.
+Fix: Moved `ARG SEED=26` above the LABEL instruction in Dockerfile.
+Prevent: Declare build arguments before using them in Dockerfile instructions.
