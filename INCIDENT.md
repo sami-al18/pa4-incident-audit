@@ -34,3 +34,9 @@ Cause: The hosts value in site.yml does not match the group name in inventory.in
 Fix: Changed hosts from 'webservers' to 'web' in ansible/site.yml.
 Prevent: Validate playbook host patterns against the inventory before deployment using ansible-inventory and ansible-playbook syntax checks.
 
+## Fault 7: Incorrect Ansible creates path
+Symptom: The Ansible startup task checks for /tmp/linkwatch.out, but the application writes its output file to the application directory.
+Cause: The creates parameter points to a different location than the file created by the startup command. This prevents Ansible from correctly detecting whether the startup command has already run.
+Fix: Changed creates to "{{ app_dir }}/linkwatch.out" in ansible/site.yml.
+Prevent: Keep command output paths and Ansible creates checks consistent, and validate idempotency during playbook testing.
+
