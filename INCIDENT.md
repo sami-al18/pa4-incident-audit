@@ -40,3 +40,9 @@ Cause: The creates parameter points to a different location than the file create
 Fix: Changed creates to "{{ app_dir }}/linkwatch.out" in ansible/site.yml.
 Prevent: Keep command output paths and Ansible creates checks consistent, and validate idempotency during playbook testing.
 
+## Fault 8: Ansible restart handler can terminate its own shell
+Symptom: The restart handler may terminate the shell executing the restart command before the application can be started again.
+Cause: The pkill -f server.py pattern can match the shell command line containing server.py, causing the restart command to terminate itself.
+Fix: Changed the process matching pattern to pkill -f '[s]erver.py' and added || true so the restart continues when no existing process is found.
+Prevent: Use process-matching patterns that exclude the management command itself and test restart handlers before deployment.
+
