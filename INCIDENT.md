@@ -21,3 +21,9 @@ Symptom: The Compose service referenced an image tagged with seed-33 instead of 
 Cause: The image name contained an incorrect seed number, making it inconsistent with the build argument and the project's CI/CD image naming convention.
 Fix: Changed the image tag in compose.yaml from bytown-linkwatch:seed-33 to bytown-linkwatch:seed-26.
 Prevent: Use a shared seed variable for image tags across Docker Compose and CI/CD configurations.
+
+## Fault 5: Jenkins builds image before running tests
+Symptom: The Jenkins pipeline builds the Docker image before executing the test stage.
+Cause: The Build image stage was placed before the Test stage, allowing an image to be built even when the application tests would fail.
+Fix: Reordered the Jenkins stages so that testing completes before the Docker image is built.
+Prevent: Make packaging stages depend on successful test execution.
